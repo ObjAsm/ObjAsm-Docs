@@ -1,18 +1,18 @@
 # Debugging
 
-**ObjAsm** provides a macro based debug system that can output information to some devices. Depending on the configuration, the output can be directed to a window (DebugCenter), a console window or to a file. This is activated using the DEBUG keyword in the SysSetup macro indicating in brackets WND, CON or LOG respectively.
+**ObjAsm** provides a macro based debug system that can output information to some devices. Depending on the configuration, the output can be directed to a window (DebugCenter), a console window, a file or a network server. This is activated using the DEBUG keyword in the SysSetup macro indicating in brackets WND, CON, LOG or NET respectively.
 
 ```
-SysSetup OOP, WIN64, WIDE_STRING, DEBUG(WND)
+SysSetup OOP, WIN64, WIDE_STRING, CPU(SSE2, FPU), DEBUG(WND)
 ```
 
 Additional keywords can be specified to activate special features like:
 
 * INFO: displays additional information
-* TRACE: activates method tracing (required for DbgTraceObject and DbgTraceShow)
+* TRACE: activates method tracing (required for DbgTraceObject)
 * RESGUARD: activates the API monitoring (32-bit)
 * STKGUARD: activates the stack protection system (32-bit)
-* TIMESTAMP: displays time information
+* TIME: displays time stamp information
 * "name": specifies the DebugCenter child window name.
 
 &#x20;
@@ -44,7 +44,7 @@ This macro displays the content of real4 and real8 variables.
 
 #### GUID numbers
 
-* DbgFloat Variable, "Info", "DestWnd": displays the content of variable in scientific notation.
+* DbgGUID pGUID, "Info", "DestWnd": displays the GUID number pointed to by pGUID
 
 #### Bitmaps
 
@@ -76,7 +76,7 @@ The output format can be specified with one of the following constants:
 #### Object
 
 * DbgObject Instance::Class, "Info", "DestWnd": displays the content of all members of the given object instance
-* DbgTraceObject Instance / DbgTraceShow Class, "Info", "DestWnd": displays how many times the methods of a specific object instance were called and the number of CPU cycles it took to execute. Tracing is limited to only one object instance!
+* DbgTraceObject Instance: displays how many times the methods of a specific object instance were called and the number of CPU cycles it took to execute. Tracing is limited to only one object instance!
 
 #### Helpers
 

@@ -82,7 +82,7 @@ VirtualMethod  OnPaint,   LParam, WParam
 
 Event OnCommand, WM_COMMAND
 Event OnClose,   WM_CLOSE, WM_QUERYENDSESSION
-Event OnPaint,   WM_PAINT The first event method (OnCommand) is triggered each time the WndProc receives a WM_COMMAND message, which can be generated in many ways, i.e. when a menu item is clicked: in this demo, the Exit and About menu items are caught in the OnCommand method.
+Event OnPaint,   WM_PAINT
 ```
 
 The first event method (_OnCommand_) is triggered each time the _WndProc_ receives a _WM\_COMMAND_ message, which can be generated in many ways, i.e. when a menu item is clicked: in this demo, the Exit and About menu items are caught in the _OnCommand_ method.

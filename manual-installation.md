@@ -1,27 +1,18 @@
 # Manual Installation
 
-Follow these instructions:
+The recommended way is the interactive installer _\ObjAsm\Build\Tools\OA\_INST.cmd_. It checks that Visual Studio and the Windows SDK are installed, downloads UASM, sets the environment variables, registers DebugCenter and offers to compile the libraries, objects and projects. The detailed manual steps are described in _\ObjAsm\Help\Manual Setup Instructions.txt_. In short:
 
-1. Get Visual Studio Community from the following link: [https://www.visualstudio.com/](https://www.visualstudio.com/). Install it to get an x64-debugger and the latest tool chain from Microsoft®.
-2. Get Windows Kits SDK from the following link: [https://developer.microsoft.com/de-de/windows/downloads/windows-10-sdk](https://developer.microsoft.com/de-de/windows/downloads/windows-10-sdk) and install it to get additional tools.
-3. Get the ObjAsm package from [http://objasm.x10host.com](http://objasm.x10host.com) and install it. Depending on the destination drive and subdirectory, some paths may have to be adjusted.
-4. Get UASM64.exe and UASM32.exe from [http://www.terraspace.co.uk/uasm.html](http://www.terraspace.co.uk/uasm.html) and install it in the “...\ObjAsm\Build\Tools” folder.
-5. Copy the necessary .lib files from the sdk (2) in the “...\ObjAsm\Code\Lib\32\Windows” and “...\ObjAsm\Code\Lib\64\Windows” folders.
-6.  Create the following environment variables and adjust the paths to your installation:
-
-    > a.      OBJASM\_PATH = C:\ObjAsm
-    >
-    > b.      MSVS\_PATH = C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\bin
-    >
-    > c.       WINKIT\_PATH = C:\Program Files (x86)\Windows Kits\10\bin\10.0.16299.0
-    >
-    > d.      Reboot if necessary.
-7. Adjust the paths in the file “...\ObjAsm\Build\OA\_SET.cmd” accordingly to the previous installation.
-8. Compile the ObjMem library using the file „...\ObjAsm\Code\ObjMem\MakeObjMem.cmd“
-9. Optionally compile the objects using the file „...\ObjAsm\Code\Objects\MakeObjects.cmd“
-10. Optionally compile the Demo-Applications and Projects using the Make.cmd file in each directory
-
-&#x20;
+1. Install Visual Studio 2017 or later (the Community edition is sufficient) with the workload "Desktop development with C++". It provides link.exe and lib.exe.
+2. Install the Windows SDK from [https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) to get rc.exe, midl.exe and other build tools.
+3. Optional, for UEFI development: get the EFI Toolkit 2.0, which provides fwimage.exe.
+4. Get the ObjAsm package from [http://objasm.x10host.com](http://objasm.x10host.com) and install it.
+5. Get UASM32.exe and UASM64.exe by running _\ObjAsm\Build\Tools\Assembler\Download\_UASM.cmd_, or download them from [http://www.terraspace.co.uk/uasm.html](http://www.terraspace.co.uk/uasm.html) into the _\ObjAsm\Build\Tools\Assembler_ folder.
+6. Set the environment variable OBJASM\_PATH to the installation root, i.e. C:\ObjAsm. Optionally set OBJASM\_VS\_PATH to select a specific Visual Studio installation and EFI\_TOOLKIT\_PATH for UEFI development. MSVS\_PATH and WINKIT\_PATH are no longer required.
+7. No paths need to be edited in _\ObjAsm\Build\OA\_SET.cmd_. It detects Visual Studio, the MSVC toolset and the Windows SDK at runtime.
+8. Register DebugCenter by running _\ObjAsm\Projects\X\DebugCenter\DebugCenter.exe_ once.
+9. Optionally compile the ObjMem library using _\ObjAsm\Code\ObjMem\MakeObjMem3264.cmd_.
+10. Optionally compile the objects using _\ObjAsm\Code\Objects\Build\MakeObjects3264AW.cmd_.
+11. Optionally compile the examples and projects using _\ObjAsm\Examples\MakeAll.cmd_ and _\ObjAsm\Projects\MakeAll.cmd_.
 
 {% hint style="info" %}
 * Some applications may have hard coded paths. Adjust them before compiling
