@@ -126,11 +126,11 @@ Finally, it invokes all defined _Startup_ methods. When this special BoundMethod
 
 ### SysDone
 
-This macro is the counterpart of _SysInit_ and must be placed at the end of every application. It invokes the declared Shutdown methods of all objects. The instance pointer (_pSelf_) points again to the object template. This allows the application to perform some work on resources or some unregistration work to the OS.
+This macro is the counterpart of _SysInit_ and must be placed at the end of every application. It invokes the declared Shutdown methods of all objects in the reverse order of the Startup methods. The instance pointer (_pSelf_) points again to the object template. This allows the application to perform some work on resources or some unregistration work to the OS.
 
 ### &#x20;SysSetup
 
-This macro is required to setup the OOP model. The first argument defines the desired OOP level, loading the corresponding base objects and macros. The second argument can be the DEBUG macro, which indicates that the debugging subsystem should be loaded. This macro has also some arguments to customize this system and what debugging subsystems to use.
+This macro is required to setup the OOP model and is called right after _Model.inc_ is included. Its arguments, in any order, select the support level and target (OOP, WIN32/WIN64, CON32/CON64, NUI32/NUI64, LIB32/LIB64, DLL32/DLL64, UEFI32/UEFI64), the string type (ANSI\_STRING or WIDE\_STRING), the target processor with CPU(...), the debugging subsystem with DEBUG(...) and its options, an output file SUFFIX and a quoted source identification. See [System setup](using-the-model.md#system-setup).
 
 ### Method
 

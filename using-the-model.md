@@ -6,6 +6,27 @@ To use **ObjAsm** a few rules must be followed. In the following lines, they are
 
 All **ObjAsm** applications start including the _Model.inc_ file and calling the _SysSetup_ macro. Here is where the framework is customized to support a user interface or not, the application bitness, the debugging support and so on.
 
+_SysSetup_ takes a comma separated list of arguments in any order:
+
+* Support level and target: OOP loads the object model. The target is one of WIN32/WIN64, CON32/CON64, NUI32/NUI64, LIB32/LIB64, DLL32/DLL64 or UEFI32/UEFI64.
+* String type: WIDE\_STRING (default) or ANSI\_STRING.
+* CPU(SimdLevel, Feature, ...): the target processor (see below).
+* DEBUG(...): loads the debugging subsystem (see [Debugging](debugging.md)).
+* SUFFIX: any text used as output file suffix.
+* "...": source identification, also used as LOG file name.
+
+Example:
+
+```
+SysSetup OOP, WIN64, WIDE_STRING, CPU(SSE2, FPU), DEBUG(WND)
+```
+
+The first argument of _CPU(...)_ is the SIMD level the application may rely on. The levels are ordered: NONE < MMX < SSE < SSE2 < SSE3 < SSSE3 < SSE4\_1 < SSE4\_2 < AVX < AVX2 < AVX512\_F. The following arguments are optional feature flags such as FPU, POPCNT, LZCNT, BMI1, BMI2, FMA, AES, PCLMULQDQ, SHA or RDRAND. The complete list is in _\ObjAsm\Code\Inc\ObjAsm\CPU\_Features.inc_.
+
+64-bit targets are always raised to at least SSE2, and FPU, CX8 and CLFLUSH are added. A 32-bit target without _CPU(...)_ stays at NONE and uses the scalar library routines.
+
+The CPU level does not restrict the instructions that can be assembled. It selects the variants of some library routines: _StrLength_ and _StrSize_ use AVX code from AVX on, _StrUpper_ and _StrLower_ use AVX2 code from AVX2 on, and the _Dictionary_ hash uses the CRC32C instruction from SSE4\_2 on. Choose the lowest level that all target machines support.
+
 The _SysInit_ macro should be the first code sequence to execute. It initializes all framework runtime variables. Similarly, the last executed code sequence should be the _SysDone_ macro just before the ExitProcess API is called. This macro releases all resources assigned by the framework.
 
 ###
@@ -270,6 +291,8 @@ The _MethodEnd_ macro also contains a label called _@@EOM_ (End Of Method), whic
 ```
 ExitMethod .if eax == 0
 ```
+
+Without an argument, _ExitMethod_ jumps directly to _@@EOM_. Any other argument is a return value that is loaded into xax before the jump, i.e. `ExitMethod OBJ_OK`. A value of 0 is loaded with `xor eax, eax`, and xax, rax, eax, ax or al are returned as they are. In a condition, use `!!=` instead of `!=`.
 
 {% hint style="info" %}
 This macro is a convenience that is neither optimized for code size nor speed.

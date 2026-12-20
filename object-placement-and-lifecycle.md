@@ -30,12 +30,7 @@ ObjectEnd
 &#x20;For a more flexible use of the method invoking, the _OCall_ macro can accept as first parameter an instance pointer or a symbol of the local or nested object. In this last case, the instance pointer is calculated in the most efficient way.
 
 ```
-Object MyApp,, Primer
-…
-Embed SBar, StatusBar
-…
-ObjectEnd
- 
+OCall MyApp.SBar::StatusBar.Init
 ```
 
 &#x20;
